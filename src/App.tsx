@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence } from 'framer-motion'; // Променено на стандартния framer-motion за съвместимост
 import { 
   ShieldCheck, 
   Zap, 
@@ -37,7 +37,6 @@ const Navbar = () => {
           <span className="font-display font-bold text-xl tracking-tighter uppercase">Barrier</span>
         </div>
 
-        {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8 text-sm font-medium tracking-wide uppercase opacity-80">
           <a href="#science" className="hover:text-bio-teal transition-colors">Science</a>
           <a href="#product" className="hover:text-bio-teal transition-colors">Product</a>
@@ -47,13 +46,11 @@ const Navbar = () => {
           </button>
         </div>
 
-        {/* Mobile Toggle */}
         <button className="md:hidden text-clinical-white" onClick={() => setIsMenuOpen(!isMenuOpen)}>
           {isMenuOpen ? <X /> : <Menu />}
         </button>
       </div>
 
-      {/* Mobile Menu */}
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div 
@@ -78,7 +75,6 @@ const Navbar = () => {
 const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
-      {/* Background Gradients */}
       <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-bio-teal/10 rounded-full blur-[120px]" />
       <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-prestige-gold/5 rounded-full blur-[100px]" />
       
@@ -131,7 +127,6 @@ const Hero = () => {
           className="relative hidden md:block"
         >
           <div className="w-full aspect-square glass-card rounded-[2rem] p-1 flex items-center justify-center relative overflow-hidden">
-            {/* Visual concept of a peptide molecule */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(45,212,191,0.1),transparent_70%)] animate-pulse" />
             <motion.div 
               animate={{ rotate: 360 }}
@@ -220,6 +215,9 @@ const ScienceSection = () => {
 };
 
 const ProductFeature = () => {
+  // Директен "raw" линк към изображението в GitHub за правилно зареждане
+  const productImage = "https://raw.githubusercontent.com/Fvik8/Barrier/main/Images/Screenshot_20260510_064350_Zoho%20Mail.jpg";
+
   return (
     <section id="product" className="py-24">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
@@ -227,11 +225,20 @@ const ProductFeature = () => {
            initial={{ opacity: 0, scale: 0.95 }}
            whileInView={{ opacity: 1, scale: 1 }}
            viewport={{ once: true }}
-           className="relative aspect-square glass-card rounded-[3rem] overflow-hidden group"
+           className="relative aspect-square glass-card rounded-[3rem] overflow-hidden group flex items-center justify-center"
          >
-            <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550505393-fa14f3f9f43a?q=80&w=1000&auto=format&fit=crop')] bg-cover bg-center opacity-30 group-hover:scale-105 transition-transform duration-1000" />
-            <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent" />
-            <div className="absolute bottom-10 left-10 p-8 glass-card rounded-2xl max-w-sm">
+            {/* Тук е поставено твоето изображение */}
+            <div 
+               className="absolute inset-0 bg-cover bg-center opacity-90 group-hover:scale-105 transition-transform duration-1000"
+               style={{ 
+                 backgroundImage: `url(${productImage})`,
+                 backgroundSize: 'contain',
+                 backgroundRepeat: 'no-repeat'
+               }} 
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent opacity-60" />
+            
+            <div className="absolute bottom-10 left-10 p-8 glass-card rounded-2xl max-w-sm z-10">
                 <p className="text-xl font-display font-bold uppercase tracking-tighter mb-2">Sequence Protocol 01</p>
                 <div className="flex gap-1 mb-3">
                   {[1,2,3,4,5].map(i => <CheckCircle2 key={i} className="w-4 h-4 text-bio-teal" />)}
@@ -357,14 +364,6 @@ const Footer = () => {
                     <p className="text-white/40 max-w-sm mb-6 text-sm leading-relaxed">
                         Los Angeles, California. <br /> Exploring the boundaries of human durability through biotechnological peptide synthesis.
                     </p>
-                    <div className="flex gap-4">
-                         <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-bio-teal transition-colors cursor-pointer">
-                            <div className="w-4 h-4 bg-white/40 rounded-sm" />
-                         </div>
-                         <div className="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:border-bio-teal transition-colors cursor-pointer">
-                            <div className="w-4 h-4 bg-white/40 rounded-sm" />
-                         </div>
-                    </div>
                 </div>
                 <div>
                     <h5 className="font-bold uppercase text-[10px] tracking-widest text-white/60 mb-6">The Lab</h5>
@@ -502,7 +501,6 @@ export default function App() {
       <Footer />
       <ProtocolQuiz />
       
-      {/* Decorative background element */}
       <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-0 overflow-hidden">
          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-bio-teal/5 rounded-full blur-[150px] -mr-96 -mt-96 opacity-50" />
          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-prestige-gold/5 rounded-full blur-[150px] -ml-64 -mb-64 opacity-30" />
